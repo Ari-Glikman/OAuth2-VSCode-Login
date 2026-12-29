@@ -66,8 +66,7 @@ To look around, the admin console is at <http://keycloak:8080/admin/> (`admin` /
 
 1. **An SSL/TLS configuration.** *System Administration > Security > SSL/TLS Configurations > Create New Configuration*: name it `keycloak`, type *Client*, keep the defaults, and save.
 
-   This is needed for the next step, where IRIS downloads Keycloak's settings from the issuer URL (*discovery*). The portal requires an SSL/TLS configuration for that, even though this demo's issuer is plain `http://` and the configuration is never used. Without it you get *SSL/TLS configuration must be specified for discovery request*. In production, with an `https://` issuer, this configuration is where you make IRIS trust your identity provider's certificate.
-
+   This is needed for the next step, where IRIS downloads Keycloak's settings from the issuer URL (*discovery*). The portal requires an SSL/TLS configuration for that.
    ![SSL/TLS configuration keycloak: type Client, defaults](images/iris-ssl-config.png)
 
 2. **The server description.** *System Administration > Security > OAuth 2.0 > Client*, *Create Server Description*: Issuer `http://keycloak:8080/realms/vscode`, SSL/TLS configuration `keycloak`, then *Discover and Save*. IRIS downloads the realm's metadata: its endpoints and the keys it signs tokens with.
