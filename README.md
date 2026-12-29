@@ -1,10 +1,12 @@
 ## Logging in to IRIS from VS Code with OAuth2
 
-As of IRIS 2025.2, OAuth2 is a native authentication type for web applications: a client presents an access token from your identity provider, and IRIS validates it and turns its claims into an IRIS user with roles. No custom login code is needed.
+As of IRIS 2025.2, [OAuth2 is a native authentication type for web applications](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCRN_new20252): a client presents an access token from your identity provider, and IRIS validates it and turns its claims into an IRIS user with roles. No custom login code is needed.
 
-This article applies that to a client you use every day: **VS Code**. Since version 3.14 (released August 11, 2026), the InterSystems Server Manager extension can sign in to IRIS with OAuth2. You log in once in the browser with your identity provider, and VS Code uses the resulting access token for every request it sends to IRIS. There is no IRIS password in your `settings.json`, and no IRIS password at all for the developer.
+This article applies that to a client your IDE, **VS Code**! Since InterSystems Server Manager extension 3.14 (released August 11, 2026), you can sign in to IRIS with OAuth2 from VSCode (as opposed to basic authentication). You get redirected to log in once with your identity provider, and VS Code uses the resulting access token for every request it sends to IRIS. There is no IRIS password in your `settings.json`, and no IRIS password at all for the developer.
 
-The setup is small: Keycloak comes pre-configured, and on the IRIS side you create a server description, a resource server, and one web application setting. No ObjectScript is required.
+Here we demonstrate this with Keycloak as the Authorization Server. The setup on the Keycloak side is already pre-configured so you can just spin up the containers and test it yourself.
+
+The remaining setup is small: on the IRIS side you create a server description, a resource server, and one web application setting. No ObjectScript is required.
 
 ### How it fits together
 
@@ -26,7 +28,7 @@ Every request from VS Code to `/api/atelier` carries `Authorization: Bearer <tok
   ```
 
   The token's issuer (`iss`) must be identical for VS Code, which runs on your machine, and for IRIS, which runs in a container. Using the name `keycloak` in both places guarantees that.
-- Ports 8080 (Keycloak) and 52773 (IRIS) free on your machine. Stop any other container or local service using them.
+- Ports 8080 (Keycloak) and 52773 (IRIS) free on your machine. Stop any other container or local service using them (or change the docker-compose.yml).
 
 Clone the repository and start the two containers (Keycloak takes a few seconds to come up):
 
