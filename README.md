@@ -2,7 +2,7 @@
 
 As of IRIS 2025.2, [OAuth2 is a native authentication type for web applications](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GCRN_new20252): a client presents an access token from your identity provider, and IRIS validates it and turns its claims into an IRIS user with roles. No custom login code is needed.
 
-This article applies that to a client your IDE, **VS Code**! Since InterSystems Server Manager extension 3.14 (released August 11, 2026), you can sign in to IRIS with OAuth2 from VSCode (as opposed to basic authentication). You get redirected to log in once with your identity provider, and VS Code uses the resulting access token for every request it sends to IRIS. There is no IRIS password in your `settings.json`, and no IRIS password at all for the developer.
+This article applies that to your IDE, **VS Code**! Since InterSystems Server Manager extension 3.14 (released August 11, 2026), you can sign in to IRIS with OAuth2 from VSCode (as opposed to basic authentication). You get redirected to log in once with your identity provider, and VS Code uses the resulting access token for every request it sends to IRIS. There is no IRIS password in your `settings.json`, and no IRIS password at all for the developer.
 
 Here we demonstrate this with Keycloak as the Authorization Server. The setup on the Keycloak side is already pre-configured so you can just spin up the containers and test it yourself.
 
@@ -42,7 +42,10 @@ The IRIS Management Portal is at <http://localhost:52773/csp/sys/UtilHome.csp> (
 
 ### Behind the scenes: the Authorization Server (Keycloak)
 
-You don't need to do anything in Keycloak: `docker compose up` imports the realm in `keycloak/realm-vscode.json`. Explaining Keycloak itself is out of scope, but it's worth knowing what that realm contains. These are the settings to reproduce in your own identity provider:
+You don't need to do anything in Keycloak: `docker compose up` imports the realm in `keycloak/realm-vscode.json`. Explaining Keycloak itself is out of scope, so you can go straight to Step 1.
+
+<details>
+<summary><strong>Show the Keycloak settings</strong> (useful if you want to reproduce them in your own identity provider)</summary>
 
 - **Realm `vscode`.** Its issuer, `http://keycloak:8080/realms/vscode`, is the URL both IRIS and VS Code use.
 - **Client `vscode-iris`: public, with PKCE (S256).** VS Code is a desktop application and can't keep a client secret, so Server Manager never sends one. If the client required authentication, the login would succeed in the browser and then fail with *Invalid client or Invalid client credentials*.
@@ -56,6 +59,8 @@ To look around, the admin console is at <http://keycloak:8080/admin/> (`admin` /
 ![Keycloak client vscode-iris: client authentication off, standard flow, PKCE method S256](images/keycloak-client-capability.png)
 
 ![Dedicated mappers of vscode-iris: iris-audience (Audience) and iris-roles (User Realm Role)](images/keycloak-client-mappers.png)
+
+</details>
 
 ### Step 1: Tell IRIS who the Authorization Server is
 
