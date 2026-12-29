@@ -90,8 +90,6 @@ The authenticator decides which IRIS user and roles a token becomes. You can wri
 
 ![Resource server VSCode Resource Server with the SimpleAuthenticator settings](images/iris-resource-server.png)
 
-You don't tell IRIS which web applications use this resource server: the first one you save becomes the default for all of them (and for SQL connections). It only comes into play for an application once you enable OAuth2 on it, which is the next step.
-
 ### Step 3: Enable OAuth2 on /api/atelier
 
 First allow OAuth2 system-wide (once per instance): *System Administration > Security > System Security > Authentication/Web Session Options*, check *Allow OAuth2 authentication*.
