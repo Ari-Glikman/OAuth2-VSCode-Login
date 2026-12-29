@@ -6,6 +6,10 @@ This article applies that to your IDE, **VS Code**! Since InterSystems Server Ma
 
 Here we demonstrate this with Keycloak as the Authorization Server. The setup on the Keycloak side is already pre-configured so you can just spin up the containers and test it yourself.
 
+[![Demo: adding an IRIS server with OAuth2 in VS Code, signing in at Keycloak, and seeing the namespaces](images/vscode-oauth-login.gif)](images/vscode-oauth-login.mp4)
+
+*The login from VS Code, after the setup below. Click the animation to open it as a video.*
+
 The remaining setup is small: on the IRIS side you create a server description, a resource server, and one web application setting. No ObjectScript is required.
 
 ### How it fits together
@@ -103,7 +107,7 @@ Then open *System Administration > Security > Applications > Web Applications > 
 
 ### Step 4: Sign in from VS Code
 
-In the InterSystems view, add a server (*+* on the Servers list). Give it a name, `oauth-demo`, and the URL `http://localhost:52773/`. Server Manager then asks how to authenticate:
+In the InterSystems view, add a server (*+* on the Servers list). Give it a name, `oauth-demo`, press Enter to skip the optional description, and enter the URL `http://localhost:52773/`. Server Manager then asks how to authenticate:
 
 1. For the authentication method, choose **OAuth2**.
 
