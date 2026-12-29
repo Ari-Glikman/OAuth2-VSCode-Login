@@ -152,8 +152,6 @@ In the Management Portal, under *Security > Users*, you will now find the user `
 
 ### Troubleshooting
 
-- **Keycloak says *Invalid parameter: redirect_uri*.** The client's *Valid redirect URIs* doesn't contain `vscode://intersystems-community.servermanager/oauth2-callback`.
-- **VS Code says *Token exchange failed - Invalid client or Invalid client credentials*.** The Keycloak client still requires client authentication. Make it public.
 - **Login works, IRIS answers 401.** Check the audit log (*System Administration > Security > Auditing > View Audit Database*, event *LoginFailure*). Its message tells you which part failed:
   - *Delegated login failed*: another method on `/api/atelier` claimed the request. Make OAuth2 the only one.
   - *ERROR #936: User ... is not an OAuth2 user*: an IRIS user with that name already exists and was created by a different login method (for example, Delegated). Use another username or a prefix, or remove the old user.
