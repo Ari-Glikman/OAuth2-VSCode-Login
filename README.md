@@ -4,11 +4,9 @@ As of IRIS 2025.2, [OAuth2 is a native authentication type for web applications]
 
 This article applies that to your IDE, **VS Code**! Since InterSystems Server Manager extension 3.14 (released August 11, 2026), you can sign in to IRIS with OAuth2 from VS Code (as opposed to basic authentication). You get redirected to log in once with your identity provider, and VS Code uses the resulting access token for every request it sends to IRIS. There is no IRIS password in your `settings.json`, and no IRIS password at all for the developer.
 
-Here we demonstrate this with Keycloak as the Authorization Server. The setup on the Keycloak side is already pre-configured so you can just spin up the containers and test it yourself.
+Here we demonstrate this with Keycloak as the Authorization Server. The setup on the Keycloak side is already pre-configured so you can just spin up the containers and test it yourself:
 
 [![Demo: adding an IRIS server with OAuth2 in VS Code, signing in at Keycloak, and seeing the namespaces](images/vscode-oauth-login.gif)](images/vscode-oauth-login.mp4)
-
-*The login from VS Code, after the setup below. Click the animation to open it as a video.*
 
 The remaining setup is small: on the IRIS side you create a server description, a resource server, and one web application setting. No ObjectScript is required.
 
