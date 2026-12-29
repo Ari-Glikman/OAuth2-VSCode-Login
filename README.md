@@ -100,8 +100,6 @@ Then open *System Administration > Security > Applications > Web Applications > 
 
 ![Web application /api/atelier with OAuth2 as the only allowed authentication method](images/iris-webapp-atelier.png)
 
-Why only OAuth2? Keep it simple: when other methods are enabled alongside it, one of them can claim the request first. For example, a `ZAUTHENTICATE` routine whose `GetCredentials` always supplies credentials makes Delegated win, and the token is never looked at.
-
 ### Step 4: Sign in from VS Code
 
 In the InterSystems view, add a server (*+* on the Servers list). Give it a name, `oauth-demo`, and the URL `http://localhost:52773/`. Server Manager then asks how to authenticate:
